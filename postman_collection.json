@@ -1,0 +1,121 @@
+{
+  "info": {
+    "name": "Wallet Service API",
+    "description": "Postman collection for Wallet Service API endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Wallet",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"currency\": \"USD\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/wallets",
+          "host": ["{{base_url}}"],
+          "path": ["wallets"]
+        },
+        "description": "Creates a new wallet with USD currency and zero balance"
+      },
+      "response": []
+    },
+    {
+      "name": "Fund Wallet",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 100.50\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/wallets/:walletId/fund",
+          "host": ["{{base_url}}"],
+          "path": ["wallets", ":walletId", "fund"],
+          "variable": [
+            {
+              "key": "walletId",
+              "value": "123e4567-e89b-12d3-a456-426614174000",
+              "description": "Wallet ID to fund"
+            }
+          ]
+        },
+        "description": "Adds a positive amount to the wallet balance"
+      },
+      "response": []
+    },
+    {
+      "name": "Transfer Between Wallets",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"receiverWalletId\": \"123e4567-e89b-12d3-a456-426614174001\",\n  \"amount\": 50.25\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/wallets/:senderWalletId/transfer",
+          "host": ["{{base_url}}"],
+          "path": ["wallets", ":senderWalletId", "transfer"],
+          "variable": [
+            {
+              "key": "senderWalletId",
+              "value": "123e4567-e89b-12d3-a456-426614174000",
+              "description": "Sender wallet ID"
+            }
+          ]
+        },
+        "description": "Transfers funds from the specified wallet to another wallet"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Wallet Details",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/wallets/:walletId",
+          "host": ["{{base_url}}"],
+          "path": ["wallets", ":walletId"],
+          "variable": [
+            {
+              "key": "walletId",
+              "value": "123e4567-e89b-12d3-a456-426614174000",
+              "description": "Wallet ID to retrieve"
+            }
+          ]
+        },
+        "description": "Retrieves wallet information and transaction history"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3020",
+      "type": "string"
+    }
+  ]
+}
+
